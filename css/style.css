@@ -1,3 +1,10 @@
 header {
+  width: 100%;
+  padding: 20px;
+  background-color: #f2f2f2;
+  color: #48484a;
+}
+
+header {
   background-color: blue;
 }/*# sourceMappingURL=style.css.map */
