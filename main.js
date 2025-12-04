@@ -22,35 +22,33 @@ const APIinfo = {
 }
 
 function getWeather() {
-	APIcity = input.value
-	apiURL = `${APIinfo.link}${APIcity}${APIinfo.key}${APIinfo.units}${APIinfo.lang}`
-	//console.log(apiURL);
+	const APIcity = input.value // Dodano const
+	const apiURL = `${APIinfo.link}${APIcity}${APIinfo.key}${APIinfo.units}${APIinfo.lang}` // Dodano const
 
 	axios
 		.get(apiURL)
 		.then(response => {
 			console.log(response.data)
 			const dat = response.data
-			cityName.textContent = `${dat.name}${dat.sys.country}`
+			cityName.textContent = `${dat.name}, ${dat.sys.country}` // Dodano przecinek
 			weatherImg.src = `https://openweathermap.org/img/wn/${dat.weather[0].icon}@2x.png`
 			temp.textContent = `${Math.round(dat.main.temp)}°C`
 			weatherDesc.textContent = `${dat.weather[0].description}`
 			weatherDesc.classList.add('description_red')
 			feelsLike.textContent = `${Math.round(dat.main.feels_like)}°C`
-			pressure.textContent = `${dat.main.pressure}hPa`
+			pressure.textContent = `${dat.main.pressure} hPa`
 			humidity.textContent = `${dat.main.humidity}%`
-			windSpeed.textContent = `${Math.round(dat.wind.speed * 3.6)}km/h`
-			visibility.textContent = `${dat.visibility / 1000}km`
+			windSpeed.textContent = `${Math.round(dat.wind.speed * 3.6)} km/h`
+			visibility.textContent = `${dat.visibility / 1000} km`
 			clouds.textContent = `${dat.clouds.all}%`
-			// napisać kod czyszczący paragraf z błedem
-			errorMsg.textContent = ' '
+			errorMsg.textContent = ''
 
-			//odpytac drugie api i wyświetlić dane o zanieczyszczeniu powietrza
-			apiURLpollution = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${response.data.coord.lat}&lon=${response.data.coord.lon}${APIinfo.key}`
+			// Odpytanie drugiego API o zanieczyszczenie powietrza
+			const apiURLpollution = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${response.data.coord.lat}&lon=${response.data.coord.lon}${APIinfo.key}`
 
 			axios.get(apiURLpollution).then(res => {
 				const pollutionValueNum = res.data.list[0].components.pm2_5
-				pollutionValueNum.textContent = `${res.data.list[0].components.pm2_5}`
+				pollutionValue.textContent = `${pollutionValueNum.toFixed(1)}` // Poprawiono - ustawienie wartości w elemencie
 
 				if (pollutionValueNum < 10) {
 					pollutionImg.style.backgroundColor = '#58d96dff'
@@ -63,15 +61,13 @@ function getWeather() {
 				} else {
 					pollutionImg.style.backgroundColor = '#cf1818ff'
 				}
-
-				//napisać kod który będzie zmieniał kolor tła ikony w zależności z jakiego zakresu jest wartość zanieczyszczenia
-				//w przypadku błędu w nazwie miasta należy wyczyścić również wartości o zanieczyszczeniu powietrza
 			})
 		})
 		.catch(error => {
 			console.log(error.response.data)
 			errorMsg.textContent = `${error.response.data.message}`
-			//napisać kod czyszczący wszystkie pola, które zawieraja informacje z poprzedniego zapytania (możnq użych forEach())
+
+			// Czyszczenie wszystkich pól z poprzedniego zapytania
 			const elementsToClear = [
 				cityName,
 				temp,
@@ -95,7 +91,8 @@ function getWeather() {
 }
 
 function getWeatherByEnter(e) {
-	if (e.key == 'Enter') {
+	if (e.key === 'Enter') {
+		// Zmieniono == na ===
 		getWeather()
 	}
 }

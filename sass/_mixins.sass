@@ -1,4 +1,4 @@
-@mixin flexContainer($direcion, $justify, $alignItems)
+@mixin flexContainer($direction, $justify, $alignItems)
     display: flex
     flex-direction: $direction
     justify-content: $justify
@@ -9,3 +9,19 @@
     padding: $padd
     background-color: $bgc
     color: $col
+
+@mixin gradient-bg($start, $end)
+    background: linear-gradient(135deg, $start 0%, $end 100%)
+
+@mixin card-shadow
+    box-shadow: 0 5px 25px $shadow-color
+
+@mixin transition($property)
+    transition: $property 0.3s ease
+
+@mixin button-hover
+    &:hover
+        transform: translateY(-2px)
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4)
+    &:active
+        transform: translateY(0)
